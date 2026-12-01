@@ -140,7 +140,7 @@ spec:
 
         set +x
 
-        skopeo inspect docker://$(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)  | jq .Layers
+        skopeo inspect --config docker://$(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)  | jq .rootfs.diff_ids
 
       image: image-registry.openshift-image-registry.svc:5000/pacman-ci/terminal:2.7
       resources:

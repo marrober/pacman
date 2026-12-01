@@ -111,14 +111,14 @@ oc create secret generic acs-secret \
 -----------------------------------------------------------------------------------------------------------------
 ````bash
 oc create secret generic github-access-token --from-literal=token=
-oc apply -f ~/data/<name>-api-access-secret.yml
+oc apply -f ~/data/<name>-api-access-secret.yaml
 oc create secret generic -n pacman-ci argocd-env-secret --from-literal=ARGOCD_PASSWORD=$(oc get secret/openshift-gitops-cluster  -n openshift-gitops -o jsonpath='{.data.admin\.password}' | base64 -d) --from-literal=ARGOCD_USERNAME=admin
 oc create secret generic acs-secret \
   --from-literal=acs_api_token=<token> \
   --from-literal=acs_central_endpoint=$(oc get route/central -n stackrox -o jsonpath='{.spec.host}{":443"}')
 ````
 
-Note that : ~/data/<name>-api-access-secret.yml is in the format:
+Note that : ~/data/<name>-api-access-secret.yaml is in the format:
 
 ````bash
 apiVersion: v1
@@ -135,7 +135,7 @@ Also create a secret with a plain username and password for the quay robot accou
 oc create secret -n pacman-ci generic quay-robot \
   --from-literal=username='<username>' \
   --from-literal=password='<password>'
-  ````
+````
 
 
 and the <encoded> text is base 64 encoded robot account credentials.
@@ -167,7 +167,7 @@ oc create secret generic trustification-secret -n pacman-ci \
 To create a token that will not time out quickly use the command below. This will create a token that will last 625 days.
 
 ````bash
-oc create token pipeline --duration=15000h --bound-object-kind Secret --bound-object-name pipeline-dockercfg-<whatever>
+oc create token pipeline --duration=15000h --bound-object-kind Secret --bound-object-name $(oc get secret -o name | grep pipeline-dockercfg | cut -d'/' -F2)
 ````
 
 Get the token and add it to the ACS registry integration as described below.
