@@ -110,6 +110,7 @@ oc create secret generic acs-secret \
 ## REQUIRED
 -----------------------------------------------------------------------------------------------------------------
 ````bash
+
 oc create secret generic github-access-token --from-literal=token=
 oc apply -f ~/data/<name>-api-access-secret.yaml
 oc create secret generic -n pacman-ci argocd-env-secret --from-literal=ARGOCD_PASSWORD=$(oc get secret/openshift-gitops-cluster  -n openshift-gitops -o jsonpath='{.data.admin\.password}' | base64 -d) --from-literal=ARGOCD_USERNAME=admin
