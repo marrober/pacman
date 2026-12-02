@@ -37,44 +37,44 @@ spec:
     - name: IMAGE_DIGEST
     - name: IMAGE_URL
   steps:
-    - name: buildah-pull-image
-      script: |
-        echo "Pulling image : $(params.image-stream-location):$(params.imageTag)"
+#    - name: buildah-pull-image
+#      script: |
+#        echo "Pulling image : $(params.image-stream-location):$(params.imageTag)"
 
-        buildah pull --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers $(params.image-stream-location):$(params.imageTag)
+#        buildah pull --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers $(params.image-stream-location):$(params.imageTag)
 
-      image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
-      securityContext:
-        capabilities:
-          add: ["SETFCAP"]
-      resources:
-        limits:
-          memory: 300Mi
-          cpu: 300m
-        requests:
-          memory: 250Mi
-          cpu: 150m
+#      image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
+#      securityContext:
+#        capabilities:
+#          add: ["SETFCAP"]
+#      resources:
+#        limits:
+#          memory: 300Mi
+#          cpu: 300m
+#        requests:
+#          memory: 250Mi
+#          cpu: 150m
           
-    - name: buildah-tag-image
-      script: |
-        echo "Tagging image : $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)"
+#    - name: buildah-tag-image
+#      script: |
+#        echo "Tagging image : $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)"
 
-        buildah tag --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers $(params.image-stream-location):$(params.imageTag) $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)
+#        buildah tag --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers $(params.image-stream-location):$(params.imageTag) $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)
 
-      image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
-      securityContext:
-        capabilities:
-          add: ["SETFCAP"]
-      resources:
-        limits:
-          memory: 300Mi
-          cpu: 300m
-        requests:
-          memory: 250Mi
-          cpu: 150m
+#      image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
+#      securityContext:
+#        capabilities:
+#          add: ["SETFCAP"]
+#      resources:
+#        limits:
+#          memory: 300Mi
+#          cpu: 300m
+#        requests:
+#          memory: 250Mi
+#          cpu: 150m
     - name: push-image-to-quay
       script: |
-        echo $(workspaces.resources.path)/sbom-image.json
+#        echo $(workspaces.resources.path)/sbom-image.json
 
         buildah images --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --format '{{ .Name }}:{{ .Tag }}@{{ .Digest }}' | grep $(params.node_js_image_name) > $(results.BASE_IMAGES_DIGESTS.path)
 
@@ -87,20 +87,6 @@ spec:
         echo "Base image digest : $base_image_digest"
 
         echo -n "$(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)" | tee $(results.IMAGE_URL.path); echo
-
-        # container=$(buildah from --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --pull-never $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag))
-
-        # echo "Container"
-        # echo $container
-
-        # buildah copy --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers $container  $(workspaces.resources.path)/sbom-image.json /root/buildinfo/content_manifests/
-
-        # echo "copy done"
-
-        # buildah config --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers -a org.opencontainers.image.base.name=${base_image_name} -a org.opencontainers.image.base.digest=${base_image_digest} $container
-
-        # echo "commit container image"
-        # buildah --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers commit $container $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)
 
         buildah images --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers
 
@@ -178,7 +164,7 @@ spec:
 
         export IMAGE=$(cat /tekton/results/IMAGE_DIGEST)
 
-        cosign-2 attest --registry-username=$QUAY_ROBOT_USERNAME --registry-password=$QUAY_ROBOT_PASSWORD --key k8s://openshift-pipelines/signing-secrets --type cyclonedx --predicate sbom-image.json --insecure-skip-verify=true --attachment-tag-prefix=sbom- --tlog-upload=false $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository)@$IMAGE
+#        cosign-2 attest --registry-username=$QUAY_ROBOT_USERNAME --registry-password=$QUAY_ROBOT_PASSWORD --key k8s://openshift-pipelines/signing-secrets --type cyclonedx --predicate sbom-image.json --insecure-skip-verify=true --attachment-tag-prefix=sbom- --tlog-upload=false $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository)@$IMAGE
       workingDir: $(workspaces.resources.path)
       volumeMounts:
         - name: quay-auth-secret
