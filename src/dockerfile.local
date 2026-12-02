@@ -1,4 +1,4 @@
-FROM registry.redhat.io/rhel9/nodejs-22:9.9-1795499639
+FROM quay.io/marrober/nodejs-base:22.23.5
 USER 0
 COPY . /opt/app-root/src/
 WORKDIR /opt/app-root/src/
