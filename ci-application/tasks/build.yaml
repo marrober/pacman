@@ -155,33 +155,6 @@ spec:
           add:
           - SETFCAP
       workingDir: /
-
-    - name: get-layers
-      script: >-
-        #!/usr/bin/env bash
-
-        set +x
-        
-        var1=$(params.git-commit)
-        var1=${var1:0:7}
-
-        tag=$var1
-
-        skopeo inspect docker://$(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$tag --format '{{range .Layers}}{{.}}{{"\n"}}{{end}}' 
-
-      image: image-registry.openshift-image-registry.svc:5000/pacman-ci/terminal:2.7      
-      resources:
-        limits:
-          memory: 500Mi
-          cpu: 500m
-        requests:
-          memory: 250Mi
-          cpu: 150m
-      securityContext:
-        capabilities:
-          add:
-          - SETFCAP
-      workingDir: /
   workspaces:
     - mountPath: /files
       name: files
