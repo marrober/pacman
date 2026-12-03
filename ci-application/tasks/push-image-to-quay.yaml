@@ -41,7 +41,7 @@ spec:
       script: |
         echo "Pulling image : $(params.image-stream-location):$(params.imageTag)"
 
-        buildah pull --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers $(params.image-stream-location):$(params.imageTag)
+        buildah pull --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --blob-cache /files/buildah-blob-cache --force-compression=false $(params.image-stream-location):$(params.imageTag)
 
       image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
       securityContext:
@@ -59,7 +59,7 @@ spec:
       script: |
         echo "Tagging image : $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)"
 
-        buildah tag --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers $(params.image-stream-location):$(params.imageTag) $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)
+        buildah tag --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --blob-cache /files/buildah-blob-cache $(params.image-stream-location):$(params.imageTag) $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)
 
       image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
       securityContext:
@@ -88,24 +88,8 @@ spec:
 
         echo -n "$(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)" | tee $(results.IMAGE_URL.path); echo
 
-        # container=$(buildah from --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --pull-never $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag))
-
-        # echo "Container"
-        # echo $container
-
-        # buildah copy --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers $container  $(workspaces.resources.path)/sbom-image.json /root/buildinfo/content_manifests/
-
-        # echo "copy done"
-
-        # buildah config --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers -a org.opencontainers.image.base.name=${base_image_name} -a org.opencontainers.image.base.digest=${base_image_digest} $container
-
-        # echo "commit container image"
-        # buildah --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers commit $container $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)
-
-        buildah images --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers
-
         echo "push container image"
-        buildah push --storage-driver=$(params.STORAGE_DRIVER) --authfile /etc/secret-volume/.dockerconfigjson --root /files/buildah-containers --digestfile $(workspaces.files.path)/image-digest $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)
+        buildah push --storage-driver=$(params.STORAGE_DRIVER) --authfile /etc/secret-volume/.dockerconfigjson --root /files/buildah-containers --remove-signatures --blob-cache /files/buildah-blob-cache --force-compression=false --digestfile $(workspaces.files.path)/image-digest $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag)
 
         echo " --- image pushed ---"
         cat "$(workspaces.files.path)"/image-digest | tee $(results.IMAGE_DIGEST.path); echo

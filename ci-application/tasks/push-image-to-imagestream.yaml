@@ -45,7 +45,9 @@ spec:
 
         buildah push --storage-driver=$(params.STORAGE_DRIVER) \
 
-        --tls-verify=$(params.TLSVERIFY) --root /files/buildah-containers \
+        --tls-verify=$(params.TLSVERIFY) --root /files/buildah-containers --remove-signatures \
+
+        --blob-cache /files/buildah-blob-cache --force-compression=false \
 
         localhost/my-container-image:latest \
 

@@ -34,7 +34,7 @@ spec:
       - |-
         pwd
         npm install npm@latest --omit=dev
-        ls -al
+
       image: $(params.node_js_image_repo)/$(params.node_js_image_name):$(params.node_js_image_tag)
       resources:
         limits:
@@ -50,9 +50,7 @@ spec:
 
         set +x
 
-        # NODE_IMAGE_URL=$(oc get is/$(params.node_js_image_name) -o jsonpath='{.status.publicDockerImageRepository}')
-
-         NODE_IMAGE_URL=$(params.node_js_image_repo)/$(params.node_js_image_name):$(params.node_js_image_tag)
+        NODE_IMAGE_URL=$(params.node_js_image_repo)/$(params.node_js_image_name):$(params.node_js_image_tag)
         
         echo $NODE_IMAGE_URL
 
@@ -69,21 +67,45 @@ spec:
           memory: 250Mi
           cpu: 150m
       workingDir: /resources/$(params.app-dir)
+    - name: pull-base-image
+      script: >-
+        #!/usr/bin/env bash
+
+        set +x
+
+        NODE_IMAGE_URL=$(params.node_js_image_repo)/$(params.node_js_image_name):$(params.node_js_image_tag)
+        
+        echo $NODE_IMAGE_URL
+
+        mkdir /files/buildah-blob-cache
+
+        buildah pull \
+        --storage-driver=$(params.STORAGE_DRIVER) \
+        --root /files/buildah-containers \
+        --blob-cache /files/buildah-blob-cache \
+        $(params.node_js_image_repo)/$(params.node_js_image_name):$(params.node_js_image_tag)
+
+        buildah images --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers        
+
+      image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
+      resources:
+        limits:
+          memory: 500Mi
+          cpu: 500m
+        requests:
+          memory: 250Mi
+          cpu: 150m
+      securityContext:
+        capabilities:
+          add:
+          - SETFCAP
+      workingDir: /resources/$(params.app-dir)
     - name: build
-      command:
-      - buildah
-      - bud
-      - --tls-verify=$(params.TLSVERIFY)
-      - --storage-driver=$(params.STORAGE_DRIVER)
-      - --root
-      - /files/buildah-containers
-      - --layers
-      - -f
-      - ./new-dockerfile
-      - --no-cache
-      - -t
-      - my-container-image
-      - .
+      script: |
+        buildah bud --tls-verify=$(params.TLSVERIFY) --storage-driver=$(params.STORAGE_DRIVER) \
+        --root /files/buildah-containers --layers --blob-cache /files/buildah-blob-cache \
+        -f ./new-dockerfile -t my-container-image .
+
       image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
       resources: {}
       securityContext:

@@ -33,7 +33,7 @@ spec:
     kind: Route
   source:
     path: .
-    targetRevision: main
+    targetRevision: build-tests
     repoURL: https://github.com/marrober/pacman.git
   syncPolicy:
     automated: 
