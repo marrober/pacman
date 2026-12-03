@@ -127,7 +127,7 @@ spec:
 
         echo "New image URL : $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$tag"
 
-        buildah bud --format docker --tls-verify=$(params.TLSVERIFY) --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --layers \
+        buildah bud --format docker --tls-verify=$(params.TLSVERIFY) --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --layers --force-compression=false \
         -f ./new-dockerfile --no-cache -t $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$tag .
 
       image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
