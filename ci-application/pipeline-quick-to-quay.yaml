@@ -100,7 +100,7 @@ spec:
     - name: quay-repository
       value: $(params.quay-repository)
     - name: image-stream-location
-
+      value: $(params.IMAGE_NAME)
     runAfter:
      - fetch-repository
     taskRef:
