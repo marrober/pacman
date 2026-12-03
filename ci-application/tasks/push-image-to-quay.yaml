@@ -74,8 +74,6 @@ spec:
 #          cpu: 150m
     - name: push-image-to-quay
       script: |
-#        echo $(workspaces.resources.path)/sbom-image.json
-
         buildah images --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --format '{{ .Name }}:{{ .Tag }}@{{ .Digest }}' | grep $(params.node_js_image_name) > $(results.BASE_IMAGES_DIGESTS.path)
 
         base_image_name=$(buildah inspect --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --format '{{ index .ImageAnnotations "org.opencontainers.image.base.name"}}' $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$(params.imageTag) | cut -f1 -d'@')
@@ -158,8 +156,7 @@ spec:
             secretKeyRef:
               name: quay-robot
               key: password
-      script: |
-        
+      script: |        
         cat /tekton/results/IMAGE_DIGEST; echo 
 
         export IMAGE=$(cat /tekton/results/IMAGE_DIGEST)
