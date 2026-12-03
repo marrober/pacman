@@ -33,13 +33,13 @@ spec:
     value: false
   - name: node_js_image_repo
     # value: registry.redhat.io/rhel9
-    # value: registry.access.redhat.com/hi
+    value: registry.access.redhat.com/hi
     # value: image-registry.openshift-image-registry.svc:5000/pacman-ci
-    value: quay.io/marrober
+    # value: quay.io/marrober
   - name: node_js_image_name
     # value: nodejs-22
-    # value: nodejs
-    value: nodejs-base
+    value: nodejs
+    # value: nodejs-base
   - name: node_js_image_tag
     # value: 1-1777524498
     # value: 1-1777916853
