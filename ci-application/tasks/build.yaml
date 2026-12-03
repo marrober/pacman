@@ -23,7 +23,7 @@ spec:
       type: string
     - name: git-commit
       type: string
-    - name: quay-instance-ur
+    - name: quay-instance-url
       type: string
     - name: quay-account
       type: string
