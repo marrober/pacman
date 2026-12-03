@@ -44,7 +44,7 @@ spec:
       - |-
         pwd
         npm install npm@latest --omit=dev
-        ls -al
+
       image: $(params.node_js_image_repo)/$(params.node_js_image_name):$(params.node_js_image_tag)
       resources:
         limits:
@@ -87,8 +87,10 @@ spec:
         
         echo $NODE_IMAGE_URL
 
+        mkdir /files/buildah-blob-cache
+
         buildah pull \
-        --storage-driver=overlay \
+        --storage-driver=$(params.STORAGE_DRIVER) \
         --root /files/buildah-containers \
         --blob-cache /files/buildah-blob-cache \
         $(params.node_js_image_repo)/$(params.node_js_image_name):$(params.node_js_image_tag)
@@ -113,13 +115,9 @@ spec:
 
         var1=$(params.git-commit)
 
-        echo $var1
-
         var1=${var1:0:7}
 
         tag=$var1
-
-        echo "New image tag : $tag"
 
         echo -n $tag > $(results.new-tag.path)
 
@@ -169,9 +167,9 @@ spec:
 
         tag=$var1
 
-        buildah inspect  --type image --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --format '{{range .OCIv1.RootFS.DiffIDs}}{{println .}}{{end}}' $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$tag
+        skopeo inspect docker://$(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$tag --format '{{range .Layers}}{{.}}{{"\n"}}{{end}}' 
 
-      image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
+      image: image-registry.openshift-image-registry.svc:5000/pacman-ci/terminal:2.7      
       resources:
         limits:
           memory: 500Mi
