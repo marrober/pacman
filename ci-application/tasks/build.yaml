@@ -164,8 +164,13 @@ spec:
         #!/usr/bin/env bash
 
         set +x
+        
+        var1=$(params.git-commit)
+        var1=${var1:0:7}
 
-        buildah inspect  --type image --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --format '{{range .OCIv1.RootFS.DiffIDs}}{{println .}}{{end}}' localhost/my-container-image:latest
+        tag=$var1
+
+        buildah inspect  --type image --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --format '{{range .OCIv1.RootFS.DiffIDs}}{{println .}}{{end}}' $(params.quay-instance-url)/$(params.quay-account)/$(params.quay-repository):$tag
 
       image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
       resources:
