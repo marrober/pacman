@@ -34,6 +34,8 @@ spec:
 
         set -euo pipefail
 
+        ls -al /workspace
+
         report="vulnerability-comparison.$(params.report-format)"
 
         python3 /resources/pacman/ci-application/scripts/compare_vulnerability_logs.py \

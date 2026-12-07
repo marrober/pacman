@@ -82,7 +82,11 @@ spec:
           echo "Unable to perform a vulnerability scan. Check the authentication of the connection to the ACS server"
         fi
 
+        echo "image scan output"
+
         cat imageScanOutput
+
+        echo "------------------------------------------------------------------------"
 
         jq -r '.result.vulnerabilities[] | [.cveId, .componentName, .componentVersion]' imageScanOutput > /workspace/violations.json
 
