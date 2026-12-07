@@ -41,7 +41,7 @@ spec:
       script: |
         echo "Pulling image : $(params.image-stream-location):$(params.imageTag)"
 
-        buildah pull --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --blob-cache /files/buildah-blob-cache --force-compression=false $(params.image-stream-location):$(params.imageTag)
+        buildah pull --storage-driver=$(params.STORAGE_DRIVER) --root /files/buildah-containers --blob-cache /files/buildah-blob-cache $(params.image-stream-location):$(params.imageTag)
 
       image: image-registry.openshift-image-registry.svc:5000/pacman-ci/buildah:latest
       securityContext:
