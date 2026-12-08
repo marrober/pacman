@@ -45,7 +45,7 @@ spec:
   - name: TLSVERIFY
     value: false
   - name: node_js_image_repo
-    value: registry.redhat.io/rhel9/nodejs-22:9.9-1796262207
+    value: registry.redhat.io/rhel9
   - name: node_js_image_name
     value: nodejs-22
   - name: node_js_image_tag
