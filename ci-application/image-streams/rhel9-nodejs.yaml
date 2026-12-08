@@ -9,7 +9,7 @@ spec:
   lookupPolicy:
     local: true
   tags:
-    - name: nodejs-22-9-9-1796262207
+    - name: 22-9-9-1796262207
       from:
         kind: DockerImage
         name: 'registry.redhat.io/rhel9/nodejs-22:9.9-1796262207'
@@ -17,7 +17,7 @@ spec:
         importMode: Legacy
       referencePolicy:
         type: Local
-    - name: nodejs-h-22.23.1
+    - name: hi-22.23.1
       from:
         kind: DockerImage
         name: 'registry.access.redhat.com/hi/nodejs:22.23.1'
@@ -25,7 +25,7 @@ spec:
         importMode: Legacy
       referencePolicy:
         type: Local
-    - name: nodejs-h-24.18.0
+    - name: hi-24.18.0
       from:
         kind: DockerImage
         name: 'registry.access.redhat.com/hi/nodejs:24.18.0'
