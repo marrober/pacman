@@ -9,10 +9,26 @@ spec:
   lookupPolicy:
     local: true
   tags:
+    - name: 22-9-9-1795042157
+      from:
+        kind: DockerImage
+        name: 'registry.redhat.io/rhel9/nodejs-22:9.9-1795042157'
+      importPolicy:
+        importMode: Legacy
+      referencePolicy:
+        type: Local
     - name: 22-9-9-1796262207
       from:
         kind: DockerImage
         name: 'registry.redhat.io/rhel9/nodejs-22:9.9-1796262207'
+      importPolicy:
+        importMode: Legacy
+      referencePolicy:
+        type: Local
+    - name: hi-22.23.5
+      from:
+        kind: DockerImage
+        name: 'registry.access.redhat.com/hi/nodejs:22.23.5'
       importPolicy:
         importMode: Legacy
       referencePolicy:
@@ -36,4 +52,4 @@ spec:
 
 
 
-        
+        9.9-1795042157
