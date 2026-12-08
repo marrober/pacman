@@ -49,7 +49,7 @@ spec:
   - name: node_js_image_name
     value: nodejs
   - name: node_js_image_tag
-    value: nodejs-22-9-9-1796262207
+    value: 22-9-9-1796262207
   - name: image-build-namespace
     value: $(context.taskRun.namespace)
     ## Image validation parameters
