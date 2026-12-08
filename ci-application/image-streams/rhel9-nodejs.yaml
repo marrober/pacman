@@ -49,7 +49,3 @@ spec:
         importMode: Legacy
       referencePolicy:
         type: Local
-
-
-
-        9.9-1795042157
