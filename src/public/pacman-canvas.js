@@ -289,7 +289,7 @@ function geronimo() {
         };
         this.gameOver = false;
         this.canvas = $("#myCanvas").get(0);
-        this.wallColor = "Black";
+        this.wallColor = "Purple";
         this.width = this.canvas.width;
         this.height = this.canvas.height;
 
