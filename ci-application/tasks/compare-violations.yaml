@@ -48,16 +48,3 @@ spec:
         cat $report
 
       workingDir: /workspace
-    - name: diff-vuln-reports
-      image: image-registry.openshift-image-registry.svc:5000/pacman-ci/terminal:2.5
-      script: |
-        #!/usr/bin/env bash
-
-        set -euo pipefail
-        
-        echo "-------------------------------------------------------------------------"
-        echo "Unix diff of the two vulnerability list"
-
-        diff -y --suppress-common-lines -W 160 $(params.base-violations-file) $(params.image-violations-file) || [ $? -eq 1 ]
-
-      workingDir: /workspace
