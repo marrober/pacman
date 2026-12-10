@@ -46,5 +46,10 @@ spec:
         printf '%s' "$report" > "$(results.report-file.path)"
 
         cat $report
+        
+        echo "-------------------------------------------------------------------------"
+        echo "Unix diff of the two vulnerability list"
+
+        diff -y $(params.base-violations-file) $(params.image-violations-file)
 
       workingDir: /workspace
