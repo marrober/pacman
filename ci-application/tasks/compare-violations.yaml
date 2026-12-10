@@ -58,6 +58,6 @@ spec:
         echo "-------------------------------------------------------------------------"
         echo "Unix diff of the two vulnerability list"
 
-        diff -yq $(params.base-violations-file) $(params.image-violations-file)
+        diff -y --suppress-common-lines -W 160 $(params.base-violations-file) $(params.image-violations-file) || [ $? -eq 1 ]
 
       workingDir: /workspace
