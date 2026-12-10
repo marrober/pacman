@@ -25,18 +25,18 @@ spec:
         importMode: Legacy
       referencePolicy:
         type: Local
-    - name: hi-22.23.5
-      from:
-        kind: DockerImage
-        name: 'registry.access.redhat.com/hi/nodejs:22.23.5'
-      importPolicy:
-        importMode: Legacy
-      referencePolicy:
-        type: Local
     - name: hi-22.23.1
       from:
         kind: DockerImage
         name: 'registry.access.redhat.com/hi/nodejs:22.23.1'
+      importPolicy:
+        importMode: Legacy
+      referencePolicy:
+        type: Local
+    - name: hi-22.23.5
+      from:
+        kind: DockerImage
+        name: 'registry.access.redhat.com/hi/nodejs:22.23.5'
       importPolicy:
         importMode: Legacy
       referencePolicy:
