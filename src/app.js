@@ -2,7 +2,7 @@
 
 var express = require('express');
 var path = require('path');
-var Database = require('./lib/database');
+var Database = require('./bin/lib/database');
 var assert = require('assert');
 
 // App
