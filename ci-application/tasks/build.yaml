@@ -33,7 +33,7 @@ spec:
       args:
       - |-
         pwd
-        npm install npm@latest --omit=dev
+        npm ci --omit=dev
 
       image: $(params.node_js_image_repo)/$(params.node_js_image_name):$(params.node_js_image_tag)
       resources:
