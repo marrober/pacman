@@ -3,7 +3,7 @@ var router = express.Router();
 console.log("DEBUG - express is:", express); 
 console.log("DEBUG - express.Router is:", express ? express.Router : "N/A");
 var bodyParser = require('body-parser');
-var Database = require('../lib/database');
+var Database = require('../bin/lib/database');
 
 // create application/x-www-form-urlencoded parser
 var urlencodedParser = bodyParser.urlencoded({ extended: false })
