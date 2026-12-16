@@ -18,6 +18,7 @@
     "picomatch": "^4.0.5",
     "pug": "^3.0.4",
     "proxy-addr": "2.0.8",
+    "tar": "^8.1.9",
     "sigstore": "^4.1.1"
   },
   "devDependencies": {
