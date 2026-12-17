@@ -44,6 +44,27 @@ spec:
           memory: 250Mi
           cpu: 150m
       workingDir: /resources/$(params.app-dir)
+    - name: get-base-image-digest
+      script: >-
+        #!/usr/bin/env bash
+
+        set +x
+
+        NODE_IMAGE_URL=$(params.node_js_image_repo)/$(params.node_js_image_name):$(params.node_js_image_tag)
+        
+        echo $NODE_IMAGE_URL
+
+        oc image info $NODE_IMAGE_URL --filter-by-os=linux/amd64 -o json | jq -r '.digest'
+
+      image: image-registry.openshift-image-registry.svc:5000/pacman-ci/terminal:2.5
+      resources:
+        limits:
+          memory: 500Mi
+          cpu: 500m
+        requests:
+          memory: 250Mi
+          cpu: 150m
+      workingDir: /resources/$(params.app-dir)
     - name: update-dockerfile
       script: >-
         #!/usr/bin/env bash
